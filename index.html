@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>море в букве — фотография и полиграфия</title>
-<meta name="description" content="Фотография и дизайн полиграфии: съёмка, макет, печать — от идеи до готового тиража.">
-<meta property="og:title" content="море в букве">
+<title>Море в юбке — фотография и полиграфия</title>
+<meta name="description" content="Фотография и дизайн полиграфии: тёплый свет, плотная бумага и немного моря в каждом проекте.">
+<meta property="og:title" content="Море в юбке">
 <meta property="og:description" content="Фотография и дизайн полиграфии.">
 <meta property="og:type" content="website">
 <style>
@@ -162,17 +162,6 @@
   footer{padding:clamp(40px,5vw,64px) 0 34px}
   .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
 
-  /* ---------- tweaks ---------- */
-  .tweak{
-    position:fixed;left:14px;bottom:14px;z-index:20;
-    display:flex;align-items:center;gap:8px;
-    background:var(--ink);color:var(--paper);border:0;border-radius:999px;
-    padding:9px 14px;font:inherit;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
-    cursor:pointer;opacity:.9;
-  }
-  .tweak:hover,.tweak:focus-visible{opacity:1}
-  .tweak span{opacity:.6}
-
   /* ---------- reveal ---------- */
   .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .rv.in{opacity:1;transform:none}
@@ -198,7 +187,6 @@
   @media (max-width:560px){
     .steps{grid-template-columns:1fr}
     nav ul{gap:14px}
-    .tweak{left:10px;bottom:10px}
   }
 </style>
 </head>
@@ -206,7 +194,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top" data-brand-word>море в букве</a>
+    <a class="mark" href="#top">Море в юбке</a>
     <nav aria-label="Разделы страницы">
       <ul>
         <li><a href="#works">Работы</a></li>
@@ -224,9 +212,9 @@
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Фотография · полиграфия · [город]</p>
-        <h1><span class="small">море</span><span data-brand-tail>в букве</span></h1>
-        <p class="tagline" data-brand-tagline>
-          Съёмка, макет, печать — от идеи до готового тиража. Спокойно, аккуратно и по срокам.
+        <h1><span class="small">море</span>в юбке</h1>
+        <p class="tagline">
+          Фотография и дизайн полиграфии: тёплый свет, плотная бумага и немного моря в каждом проекте.
         </p>
         <div class="actions">
           <a class="btn btn-solid" href="#contact">Написать</a>
@@ -359,7 +347,7 @@
       </div>
       <footer>
         <div class="foot">
-          <span data-brand-word>море в букве</span>
+          <span>Море в юбке</span>
           <span>фотография и полиграфия · [год]</span>
           <span>сделано с любовью к бумаге</span>
         </div>
@@ -368,48 +356,7 @@
   </section>
 </main>
 
-<button class="tweak" id="tweak" type="button" aria-pressed="false" title="Переключить вариант названия">
-  <span>имя:</span><b id="tweak-label">в букве</b>
-</button>
-
 <script>
-  var BRANDS = {
-    bukve: {
-      word: 'море в букве',
-      tail: 'в букве',
-      label: 'в букве',
-      tagline: 'Съёмка, макет, печать — от идеи до готового тиража. Спокойно, аккуратно и по срокам.'
-    },
-    ubke: {
-      word: 'море в юбке',
-      tail: 'в юбке',
-      label: 'в юбке',
-      tagline: 'Фотография и дизайн полиграфии: тёплый свет, плотная бумага и немного моря в каждом проекте.'
-    }
-  };
-
-  function applyBrand(key){
-    var b = BRANDS[key] || BRANDS.bukve;
-    document.querySelectorAll('[data-brand-word]').forEach(function(el){ el.textContent = b.word; });
-    document.querySelectorAll('[data-brand-tail]').forEach(function(el){ el.textContent = b.tail; });
-    document.querySelectorAll('[data-brand-tagline]').forEach(function(el){ el.textContent = b.tagline; });
-    document.title = b.word + ' — фотография и полиграфия';
-    document.getElementById('tweak-label').textContent = b.label;
-    document.getElementById('tweak').setAttribute('aria-pressed', key === 'ubke' ? 'true' : 'false');
-    try { localStorage.setItem('brand', key); } catch(e){}
-  }
-
-  document.getElementById('tweak').addEventListener('click', function(){
-    var cur = document.documentElement.dataset.brand === 'ubke' ? 'bukve' : 'ubke';
-    document.documentElement.dataset.brand = cur;
-    applyBrand(cur);
-  });
-
-  var saved = 'bukve';
-  try { saved = localStorage.getItem('brand') || 'bukve'; } catch(e){}
-  document.documentElement.dataset.brand = saved;
-  applyBrand(saved);
-
   // reveal
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     var io = new IntersectionObserver(function(entries){
