@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>море в букве — фотография и полиграфия</title>
+<meta name="description" content="Фотография и дизайн полиграфии: съёмка, макет, печать — от идеи до готового тиража.">
+<meta property="og:title" content="море в букве">
+<meta property="og:description" content="Фотография и дизайн полиграфии.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --paper:#F4F0E9;
+    --paper-2:#EAE4D9;
+    --ink:#14110E;
+    --muted:#6B635A;
+    --line:#D6CEC1;
+    --sea:#0E3B3E;
+    --foam:#CBD9D3;
+    --display:"Georgia","Times New Roman",serif;
+    --text:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --gutter:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--text);
+    font-size:clamp(15px,1.05vw,17px);
+    line-height:1.6;
+    text-wrap:pretty;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+  .eyebrow{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin:0;
+  }
+
+  /* ---------- header ---------- */
+  header{padding:28px 0 0}
+  .bar{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .mark{
+    font-family:var(--display);
+    font-size:19px;letter-spacing:-.01em;text-decoration:none;
+    display:inline-block;line-height:1;
+  }
+  nav ul{display:flex;gap:clamp(14px,2.2vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{
+    text-decoration:none;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);padding:10px 2px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
+  }
+  nav a:hover,nav a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px)}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);
+    gap:clamp(28px,4vw,64px);align-items:start;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(52px,11.5vw,150px);
+    line-height:.86;
+    letter-spacing:-.035em;
+    margin:18px 0 0;
+  }
+  h1 .small{font-size:.44em;letter-spacing:-.01em;color:var(--muted);display:block;margin:0 0 .12em .06em}
+  .tagline{
+    font-size:clamp(16px,1.5vw,20px);line-height:1.45;max-width:34ch;
+    margin:clamp(24px,3vw,34px) 0 0;color:#2C2722;
+  }
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(24px,3vw,34px)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+    padding:0 24px;text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--ink);transition:background .18s,color .18s,border-color .18s;
+  }
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn-solid:hover,.btn-solid:focus-visible{background:var(--sea);border-color:var(--sea)}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:var(--ink);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+
+  .meta{
+    border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:12px;
+    font-size:12.5px;letter-spacing:.04em;color:var(--muted);
+  }
+  .meta div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .meta b{font-weight:500;color:var(--ink)}
+
+  /* ---------- photo placeholder ---------- */
+  .plate{
+    position:relative;background:var(--paper-2);overflow:hidden;
+    background-image:repeating-linear-gradient(135deg,rgba(20,17,14,.045) 0 1px,transparent 1px 7px);
+  }
+  .plate::after{
+    content:attr(data-label);
+    position:absolute;left:12px;bottom:10px;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  .plate.hero-plate{aspect-ratio:3/4;min-height:320px}
+
+  /* ---------- works ---------- */
+  section{padding:clamp(44px,5vw,80px) 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:clamp(24px,3vw,40px)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;margin:0;line-height:1.1}
+  .sec-head .eyebrow{padding-bottom:4px}
+  .works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,18px)}
+  .works figure{margin:0;display:grid;gap:8px}
+  .works figcaption{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .w1{grid-column:span 7} .w1 .plate{aspect-ratio:4/3}
+  .w2{grid-column:span 5} .w2 .plate{aspect-ratio:4/4.2}
+  .w3{grid-column:span 4} .w3 .plate{aspect-ratio:3/4}
+  .w4{grid-column:span 4} .w4 .plate{aspect-ratio:3/4}
+  .w5{grid-column:span 4} .w5 .plate{aspect-ratio:3/4}
+  .note{font-size:12.5px;color:var(--muted);margin:18px 0 0}
+
+  /* ---------- services ---------- */
+  .rows{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.15fr) auto;
+    gap:clamp(12px,2vw,28px);align-items:start;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  .row .num{font-family:var(--display);font-size:13px;color:var(--muted);padding-top:4px}
+  .row h3{font-size:clamp(17px,1.4vw,21px);font-weight:600;margin:0;letter-spacing:-.01em}
+  .row p{margin:6px 0 0;font-size:14.5px;color:var(--muted);max-width:46ch;line-height:1.5}
+  .row .price{font-family:var(--display);font-size:15px;white-space:nowrap;padding-top:3px;color:#3A332C}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .about p{font-size:clamp(16px,1.35vw,19px);line-height:1.6;max-width:52ch;margin:0 0 16px}
+  .about p.mutedish{font-size:15px;color:var(--muted);max-width:48ch}
+  .about .plate{aspect-ratio:4/5}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);counter-reset:s}
+  .step{border-top:1px solid var(--ink);padding-top:12px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--display);font-size:12px;color:var(--muted);margin-bottom:8px}
+  .step h4{margin:0 0 6px;font-size:15.5px;font-weight:600}
+  .step p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* ---------- contact ---------- */
+  .contact{border-top:1px solid var(--ink);padding-top:clamp(24px,3vw,36px)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px)}
+  .big-mail{
+    font-family:var(--display);font-size:clamp(24px,3.6vw,46px);letter-spacing:-.02em;
+    text-decoration:none;display:inline-block;border-bottom:1px solid var(--line);padding-bottom:6px;
+    word-break:break-word;
+  }
+  .big-mail:hover,.big-mail:focus-visible{border-bottom-color:var(--ink)}
+  .contact dl{display:grid;gap:14px;margin:clamp(24px,3vw,32px) 0 0;font-size:14.5px}
+  .contact dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .contact dd{margin:0}
+  .contact dd a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .contact dd a:hover{border-bottom-color:var(--ink)}
+  footer{padding:clamp(40px,5vw,64px) 0 34px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+  /* ---------- tweaks ---------- */
+  .tweak{
+    position:fixed;left:14px;bottom:14px;z-index:20;
+    display:flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--paper);border:0;border-radius:999px;
+    padding:9px 14px;font:inherit;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    cursor:pointer;opacity:.9;
+  }
+  .tweak:hover,.tweak:focus-visible{opacity:1}
+  .tweak span{opacity:.6}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    *{animation:none!important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid,.about,.contact-grid{grid-template-columns:1fr}
+    .hero-grid{align-items:start}
+    .plate.hero-plate{aspect-ratio:16/10;min-height:0}
+    .works{grid-template-columns:repeat(6,1fr)}
+    .w1,.w2{grid-column:span 6}
+    .w3,.w4,.w5{grid-column:span 6}
+    .w3 .plate,.w4 .plate,.w5 .plate{aspect-ratio:4/3}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .row{grid-template-columns:34px minmax(0,1fr);row-gap:4px}
+    .row p,.row .price{grid-column:2}
+    .row .price{padding-top:0}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    nav ul{gap:14px}
+    .tweak{left:10px;bottom:10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" data-brand-word>море в букве</a>
+    <nav aria-label="Разделы страницы">
+      <ul>
+        <li><a href="#works">Работы</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#about">О себе</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Фотография · полиграфия · [город]</p>
+        <h1><span class="small">море</span><span data-brand-tail>в букве</span></h1>
+        <p class="tagline" data-brand-tagline>
+          Съёмка, макет, печать — от идеи до готового тиража. Спокойно, аккуратно и по срокам.
+        </p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact">Написать</a>
+          <a class="btn btn-ghost" href="#works">Смотреть работы</a>
+        </div>
+      </div>
+      <div>
+        <div class="plate hero-plate" data-label="фото · портрет"></div>
+        <div class="meta" style="margin-top:18px">
+          <div><span>Город</span><b>[город]</b></div>
+          <div><span>Съёмки</span><b>будни и выходные</b></div>
+          <div><span>Статус</span><b>принимаю заказы</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Работы</h2>
+        <p class="eyebrow">избранное</p>
+      </div>
+      <div class="works rv">
+        <figure class="w1"><div class="plate" data-label="01 · фото"></div><figcaption>Портрет — [название серии]</figcaption></figure>
+        <figure class="w2"><div class="plate" data-label="02 · макет"></div><figcaption>Полиграфия — [проект]</figcaption></figure>
+        <figure class="w3"><div class="plate" data-label="03 · фото"></div><figcaption>Lookbook — [бренд]</figcaption></figure>
+        <figure class="w4"><div class="plate" data-label="04 · макет"></div><figcaption>Меню — [кафе]</figcaption></figure>
+        <figure class="w5"><div class="plate" data-label="05 · фото"></div><figcaption>Предметка — [проект]</figcaption></figure>
+      </div>
+      <p class="note">Сейчас здесь тональные заглушки — заменяются на реальные фото и сканы макетов.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Услуги</h2>
+        <p class="eyebrow">и стоимость</p>
+      </div>
+      <div class="rows rv">
+        <div class="row">
+          <div class="num">01</div>
+          <h3>Фотосъёмка</h3>
+          <p>Портрет, лавстори, предметка, репортаж. Свет, отбор кадров, ретушь в вашей палитре.</p>
+          <div class="price">от — ₽</div>
+        </div>
+        <div class="row">
+          <div class="num">02</div>
+          <h3>Дизайн полиграфии</h3>
+          <p>Визитки, меню, афиши, буклеты, упаковка. Макет, который собирается и читается.</p>
+          <div class="price">от — ₽</div>
+        </div>
+        <div class="row">
+          <div class="num">03</div>
+          <h3>Подготовка к печати</h3>
+          <p>Препресс, цвет, вылеты, метки. Файл, который типография принимает без правок.</p>
+          <div class="price">от — ₽</div>
+        </div>
+        <div class="row">
+          <div class="num">04</div>
+          <h3>Под ключ</h3>
+          <p>Съёмка + макет + контроль цветопробы и тиража. Один человек на весь проект.</p>
+          <div class="price">от — ₽</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>О себе</h2>
+        <p class="eyebrow">коротко</p>
+      </div>
+      <div class="about rv">
+        <div>
+          <p>Меня зовут [имя]. Снимаю и верстаю — [N] лет. Начинала с [с чего], сейчас работаю с [кем/чем]: [типы клиентов].</p>
+          <p class="mutedish">Люблю, когда на фото есть воздух, а в макете — порядок. Беру по 2–3 проекта в неделю, чтобы успеть сделать хорошо, а не «как получится».</p>
+          <dl class="contact" style="border-top:0;padding-top:0;margin-top:22px">
+            <div style="display:grid;gap:6px">
+              <dt class="eyebrow">Оборудование</dt>
+              <dd style="font-size:14.5px;color:var(--muted)">[камера, объективы, свет]</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="plate" data-label="фото · автор"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Как это работает</h2>
+        <p class="eyebrow">четыре шага</p>
+      </div>
+      <div class="steps rv">
+        <div class="step"><h4>Заявка</h4><p>Пишете в телеграм или на почту: что нужно, зачем и когда.</p></div>
+        <div class="step"><h4>Бриф</h4><p>Созвон на 20 минут: референсы, носитель, тираж, бюджет.</p></div>
+        <div class="step"><h4>Работа</h4><p>Съёмка или макет. Две правки входят в стоимость.</p></div>
+        <div class="step"><h4>Файлы и печать</h4><p>Отдаю исходники и готовые к типографии PDF.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2 style="margin-bottom:22px">Написать</h2>
+        <div class="contact-grid">
+          <div>
+            <a class="big-mail" href="mailto:hello@[домен]">hello@[домен]</a>
+            <dl>
+              <div><dt>Телеграм</dt><dd><a href="#">@[ник]</a></dd></div>
+              <div><dt>Телефон</dt><dd><a href="tel:+70000000000">+7 (000) 000-00-00</a></dd></div>
+              <div><dt>Город</dt><dd>[город], съёмки в [район/выезд]</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Отвечаю в течение дня. Свободные даты — в закреплённом сообщении в телеграме.</p>
+            <a class="btn btn-solid" href="#" style="margin-top:8px">Открыть телеграм</a>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="foot">
+          <span data-brand-word>море в букве</span>
+          <span>фотография и полиграфия · [год]</span>
+          <span>сделано с любовью к бумаге</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<button class="tweak" id="tweak" type="button" aria-pressed="false" title="Переключить вариант названия">
+  <span>имя:</span><b id="tweak-label">в букве</b>
+</button>
+
+<script>
+  var BRANDS = {
+    bukve: {
+      word: 'море в букве',
+      tail: 'в букве',
+      label: 'в букве',
+      tagline: 'Съёмка, макет, печать — от идеи до готового тиража. Спокойно, аккуратно и по срокам.'
+    },
+    ubke: {
+      word: 'море в юбке',
+      tail: 'в юбке',
+      label: 'в юбке',
+      tagline: 'Фотография и дизайн полиграфии: тёплый свет, плотная бумага и немного моря в каждом проекте.'
+    }
+  };
+
+  function applyBrand(key){
+    var b = BRANDS[key] || BRANDS.bukve;
+    document.querySelectorAll('[data-brand-word]').forEach(function(el){ el.textContent = b.word; });
+    document.querySelectorAll('[data-brand-tail]').forEach(function(el){ el.textContent = b.tail; });
+    document.querySelectorAll('[data-brand-tagline]').forEach(function(el){ el.textContent = b.tagline; });
+    document.title = b.word + ' — фотография и полиграфия';
+    document.getElementById('tweak-label').textContent = b.label;
+    document.getElementById('tweak').setAttribute('aria-pressed', key === 'ubke' ? 'true' : 'false');
+    try { localStorage.setItem('brand', key); } catch(e){}
+  }
+
+  document.getElementById('tweak').addEventListener('click', function(){
+    var cur = document.documentElement.dataset.brand === 'ubke' ? 'bukve' : 'ubke';
+    document.documentElement.dataset.brand = cur;
+    applyBrand(cur);
+  });
+
+  var saved = 'bukve';
+  try { saved = localStorage.getItem('brand') || 'bukve'; } catch(e){}
+  document.documentElement.dataset.brand = saved;
+  applyBrand(saved);
+
+  // reveal
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
