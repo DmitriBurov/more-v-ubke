@@ -137,6 +137,11 @@
   .about p{font-size:clamp(16px,1.35vw,19px);line-height:1.6;max-width:52ch;margin:0 0 16px}
   .about p.mutedish{font-size:15px;color:var(--muted);max-width:48ch}
   .about .plate{aspect-ratio:4/5}
+  .about figure{margin:0}
+  .about img{
+    display:block;width:100%;height:auto;aspect-ratio:8/13;
+    object-fit:cover;object-position:center 22%;
+  }
 
   /* ---------- process ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);counter-reset:s}
@@ -304,7 +309,9 @@
             </div>
           </dl>
         </div>
-        <div class="plate" data-label="фото · автор"></div>
+        <figure>
+          <img src="foto/im.jpg" alt="Чёрно-белый портрет: [имя] с белым котом на руках" width="494" height="800" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
   </section>
